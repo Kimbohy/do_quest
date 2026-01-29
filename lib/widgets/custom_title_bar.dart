@@ -13,80 +13,33 @@ class CustomTitleBar extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    return Container(
-      height: 40,
-      decoration: BoxDecoration(
-        color: PixelTheme.surface,
-        border: Border(bottom: BorderSide(color: PixelTheme.primary, width: 2)),
-      ),
-      child: Row(
-        children: [
-          // Draggable area
-          Expanded(
-            child: GestureDetector(
-              onPanStart: (details) {
-                windowManager.startDragging();
-              },
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                color: Colors.transparent,
-                child: Row(
-                  children: [
-                    // App icon
-                    Container(
-                      width: 24,
-                      height: 24,
-                      decoration: BoxDecoration(
-                        color: PixelTheme.accent,
-                        border: Border.all(color: PixelTheme.gold, width: 2),
-                      ),
-                      child: const Center(
-                        child: Icon(
-                          Icons.shield,
-                          size: 16,
-                          color: PixelTheme.background,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    // Title
-                    Text(
-                      '⚔️ DOQUEST ⚔️',
-                      style: PixelTheme.pixelText(
-                        fontSize: 10,
-                        color: PixelTheme.accent,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          // Window controls
-          _WindowButton(
-            icon: Icons.remove,
-            tooltip: 'Minimize',
-            onTap: () => windowManager.minimize(),
-          ),
-          _WindowButton(
-            icon: Icons.crop_square,
-            tooltip: 'Maximize',
-            onTap: () async {
-              if (await windowManager.isMaximized()) {
-                windowManager.unmaximize();
-              } else {
-                windowManager.maximize();
-              }
-            },
-          ),
-          _WindowButton(
-            icon: Icons.close,
-            tooltip: 'Close',
-            isClose: true,
-            onTap: () => windowManager.close(),
-          ),
-        ],
-      ),
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // Window controls
+        _WindowButton(
+          icon: Icons.remove,
+          tooltip: 'Minimize',
+          onTap: () => windowManager.minimize(),
+        ),
+        _WindowButton(
+          icon: Icons.crop_square,
+          tooltip: 'Maximize',
+          onTap: () async {
+            if (await windowManager.isMaximized()) {
+              windowManager.unmaximize();
+            } else {
+              windowManager.maximize();
+            }
+          },
+        ),
+        _WindowButton(
+          icon: Icons.close,
+          tooltip: 'Close',
+          isClose: true,
+          onTap: () => windowManager.close(),
+        ),
+      ],
     );
   }
 }

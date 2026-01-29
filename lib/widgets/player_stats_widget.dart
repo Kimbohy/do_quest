@@ -15,12 +15,7 @@ class PlayerStatsWidget extends ConsumerWidget {
       data: (stats) {
         return Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: PixelTheme.surface,
-            border: Border(
-              bottom: BorderSide(color: PixelTheme.primary, width: 2),
-            ),
-          ),
+          decoration: const BoxDecoration(color: PixelTheme.surface),
           child: Column(
             children: [
               Row(

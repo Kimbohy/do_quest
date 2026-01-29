@@ -120,11 +120,18 @@ class PixelProgressBar extends StatelessWidget {
         Container(
           height: height,
           decoration: PixelTheme.pixelBorder(
-            color: backgroundColor ?? PixelTheme.surfaceLight,
+            color: backgroundColor ?? const Color(0xFF2A2A2A),
             borderColor: PixelTheme.textSecondary,
           ),
           child: Stack(
             children: [
+              // Empty/gray background (always visible)
+              Container(
+                decoration: BoxDecoration(
+                  color: backgroundColor ?? const Color(0xFF2A2A2A),
+                ),
+              ),
+              // Filled portion
               FractionallySizedBox(
                 widthFactor: progress.clamp(0.0, 1.0),
                 child: Container(

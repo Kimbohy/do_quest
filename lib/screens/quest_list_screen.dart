@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:window_manager/window_manager.dart';
 import '../models/quest.dart';
 import '../models/quest_sort_option.dart';
 import '../providers/quest_provider.dart';
@@ -34,25 +35,49 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
     return Scaffold(
       body: Column(
         children: [
-          // Custom title bar for desktop
-          const CustomTitleBar(),
-
-          // App header
-          Container(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            decoration: BoxDecoration(
-              color: PixelTheme.surface,
-              border: Border(
-                bottom: BorderSide(color: PixelTheme.primary, width: 2),
-              ),
-            ),
-            child: Center(
-              child: Text(
-                '⚔️ QUEST LOG ⚔️',
-                style: PixelTheme.pixelText(
-                  fontSize: 14,
-                  color: PixelTheme.textPrimary,
+          // Combined title bar and header
+          GestureDetector(
+            onPanStart: (_) {
+              if (Theme.of(context).platform == TargetPlatform.windows ||
+                  Theme.of(context).platform == TargetPlatform.linux ||
+                  Theme.of(context).platform == TargetPlatform.macOS) {
+                // Dynamic import to avoid issues on unsupported platforms
+                try {
+                  windowManager.startDragging();
+                } catch (e) {
+                  // Ignore on platforms without window_manager
+                }
+              }
+            },
+            child: Container(
+              height: 40,
+              decoration: BoxDecoration(
+                color: PixelTheme.surface,
+                border: Border(
+                  bottom: BorderSide(color: PixelTheme.primary, width: 2),
                 ),
+              ),
+              child: Row(
+                children: [
+                  // Custom title bar buttons on left
+                  const CustomTitleBar(),
+
+                  // Centered quest log title
+                  Expanded(
+                    child: Center(
+                      child: Text(
+                        '⚔️ QUEST LOG ⚔️',
+                        style: PixelTheme.pixelText(
+                          fontSize: 14,
+                          color: PixelTheme.textPrimary,
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  // Empty space on right for balance
+                  const SizedBox(width: 120),
+                ],
               ),
             ),
           ),
@@ -80,7 +105,7 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
                                   : PixelTheme.surfaceLight,
                             ),
                           ),
-                          const SizedBox(width: 8),
+                          const SizedBox(width: 16),
                           Expanded(
                             child: PixelButton(
                               text: 'DONE',
