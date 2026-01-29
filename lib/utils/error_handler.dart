@@ -9,10 +9,7 @@ class ErrorHandler {
   static void showError(BuildContext context, String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          message,
-          style: PixelTheme.pixelText(fontSize: 8),
-        ),
+        content: Text(message, style: PixelTheme.pixelText(fontSize: 8)),
         backgroundColor: PixelTheme.danger,
         behavior: SnackBarBehavior.floating,
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
@@ -25,10 +22,7 @@ class ErrorHandler {
   static void showSuccess(BuildContext context, String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          message,
-          style: PixelTheme.pixelText(fontSize: 8),
-        ),
+        content: Text(message, style: PixelTheme.pixelText(fontSize: 8)),
         backgroundColor: PixelTheme.success,
         behavior: SnackBarBehavior.floating,
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
@@ -41,10 +35,7 @@ class ErrorHandler {
   static void showInfo(BuildContext context, String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          message,
-          style: PixelTheme.pixelText(fontSize: 8),
-        ),
+        content: Text(message, style: PixelTheme.pixelText(fontSize: 8)),
         backgroundColor: PixelTheme.secondary,
         behavior: SnackBarBehavior.floating,
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
@@ -54,7 +45,11 @@ class ErrorHandler {
   }
 
   /// Logs an error to the console in development mode
-  static void logError(String message, [Object? error, StackTrace? stackTrace]) {
+  static void logError(
+    String message, [
+    Object? error,
+    StackTrace? stackTrace,
+  ]) {
     debugPrint('❌ ERROR: $message');
     if (error != null) {
       debugPrint('Details: $error');

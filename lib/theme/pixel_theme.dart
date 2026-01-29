@@ -29,9 +29,9 @@ class PixelTheme {
       ),
       textTheme: GoogleFonts.pressStart2pTextTheme(
         ThemeData.dark().textTheme.apply(
-              bodyColor: textPrimary,
-              displayColor: textPrimary,
-            ),
+          bodyColor: textPrimary,
+          displayColor: textPrimary,
+        ),
       ),
       cardTheme: CardThemeData(
         color: surface,
@@ -56,21 +56,15 @@ class PixelTheme {
           foregroundColor: textPrimary,
           elevation: 8,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(0),
-          ),
-          textStyle: GoogleFonts.pressStart2p(
-            fontSize: 10,
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
+          textStyle: GoogleFonts.pressStart2p(fontSize: 10),
         ),
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: accent,
         foregroundColor: background,
         elevation: 8,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.zero,
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -91,10 +85,7 @@ class PixelTheme {
           fontSize: 10,
           color: textSecondary,
         ),
-        hintStyle: GoogleFonts.pressStart2p(
-          fontSize: 8,
-          color: textSecondary,
-        ),
+        hintStyle: GoogleFonts.pressStart2p(fontSize: 8, color: textSecondary),
       ),
     );
   }

@@ -85,10 +85,7 @@ class PixelCard extends StatelessWidget {
     );
 
     if (onTap != null) {
-      return InkWell(
-        onTap: onTap,
-        child: container,
-      );
+      return InkWell(onTap: onTap, child: container);
     }
 
     return container;
@@ -117,10 +114,7 @@ class PixelProgressBar extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (label != null) ...[
-          Text(
-            label!,
-            style: PixelTheme.pixelText(fontSize: 8),
-          ),
+          Text(label!, style: PixelTheme.pixelText(fontSize: 8)),
           const SizedBox(height: 4),
         ],
         Container(
@@ -192,17 +186,10 @@ class PixelDivider extends StatelessWidget {
   final double height;
   final Color? color;
 
-  const PixelDivider({
-    super.key,
-    this.height = 2,
-    this.color,
-  });
+  const PixelDivider({super.key, this.height = 2, this.color});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: height,
-      color: color ?? PixelTheme.surfaceLight,
-    );
+    return Container(height: height, color: color ?? PixelTheme.surfaceLight);
   }
 }

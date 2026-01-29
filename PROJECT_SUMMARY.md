@@ -38,17 +38,20 @@ lib/
 ## 🎨 Design Patterns & Architecture
 
 ### Clean Architecture
+
 - **Models**: Pure data classes with business logic
 - **Repositories**: Abstract data access layer
 - **Providers**: Reactive state management
 - **Widgets/Screens**: Pure UI components
 
 ### State Management
+
 - **Riverpod**: For reactive, testable state management
 - **StateNotifier**: For complex state operations
 - **Provider**: For simple computed values
 
 ### Design Patterns Used
+
 1. **Repository Pattern**: Data abstraction
 2. **Provider Pattern**: Dependency injection
 3. **Factory Pattern**: Model serialization
@@ -58,22 +61,26 @@ lib/
 ## 🔧 Technical Features
 
 ### Data Persistence
+
 - SharedPreferences for local storage
 - JSON serialization for models
 - Auto-save functionality
 
 ### State Management
+
 - Riverpod providers for global state
 - AsyncValue for loading states
 - Computed providers for filtered data
 
 ### Animations
+
 - Confetti particle effects
 - Elastic scale animations
 - Smooth transitions
 - Rotation animations for level-up
 
 ### UI/UX
+
 - Press Start 2P font for authenticity
 - Zero-border-radius for pixel aesthetic
 - Color-coded difficulty system
@@ -82,18 +89,21 @@ lib/
 ## 🎮 Game Mechanics
 
 ### Difficulty System
+
 - **Easy**: 10 EXP, 5 GOLD - Green
 - **Medium**: 25 EXP, 15 GOLD - Orange
 - **Hard**: 50 EXP, 30 GOLD - Red
 - **Legendary**: 100 EXP, 75 GOLD - Purple
 
 ### Progression System
+
 - Level up every 100 × level EXP
 - Gold accumulation (future shop feature)
 - Quest completion tracking
 - Statistics dashboard
 
 ### Quest Features
+
 - Create, edit, delete quests
 - Mark as complete with rewards
 - Sort by multiple criteria
@@ -116,6 +126,7 @@ lib/
 ## 📊 Code Quality
 
 ### Best Practices Followed
+
 - ✅ Proper separation of concerns
 - ✅ Immutable data models
 - ✅ Type-safe enum usage
@@ -128,6 +139,7 @@ lib/
 - ✅ Const constructors where possible
 
 ### Testing Ready
+
 - Testable architecture with providers
 - Repository abstraction for mocking
 - Pure functions in models
@@ -136,6 +148,7 @@ lib/
 ## 🎯 Future Enhancements
 
 ### Planned Features
+
 1. 🔊 Sound effects system
 2. 🏆 Achievement badges
 3. 📊 Advanced statistics
@@ -148,6 +161,7 @@ lib/
 10. 📱 Widget/notifications
 
 ### Technical Improvements
+
 1. Unit tests for business logic
 2. Widget tests for UI
 3. Integration tests
@@ -180,6 +194,7 @@ lib/
 ## 🎓 Learning Outcomes
 
 This project demonstrates:
+
 - Modern Flutter development
 - Clean architecture principles
 - Effective state management

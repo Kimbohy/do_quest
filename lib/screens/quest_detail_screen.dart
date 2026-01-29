@@ -92,11 +92,7 @@ class QuestDetailScreen extends ConsumerWidget {
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      Icon(
-                        Icons.star,
-                        size: 24,
-                        color: PixelTheme.accent,
-                      ),
+                      Icon(Icons.star, size: 24, color: PixelTheme.accent),
                       const SizedBox(width: 8),
                       Text(
                         '+${quest.difficulty.exp} EXP',
@@ -169,9 +165,7 @@ class QuestDetailScreen extends ConsumerWidget {
 
   void _editQuest(BuildContext context) {
     Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) => EditQuestScreen(quest: quest),
-      ),
+      MaterialPageRoute(builder: (context) => EditQuestScreen(quest: quest)),
     );
   }
 }
@@ -181,11 +175,7 @@ class _InfoRow extends StatelessWidget {
   final String value;
   final Color? valueColor;
 
-  const _InfoRow({
-    required this.label,
-    required this.value,
-    this.valueColor,
-  });
+  const _InfoRow({required this.label, required this.value, this.valueColor});
 
   @override
   Widget build(BuildContext context) {

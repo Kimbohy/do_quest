@@ -10,9 +10,9 @@ class QuestRepository {
   Future<List<Quest>> getQuests() async {
     final prefs = await SharedPreferences.getInstance();
     final questsJson = prefs.getString(_questsKey);
-    
+
     if (questsJson == null) return [];
-    
+
     final List<dynamic> decoded = jsonDecode(questsJson);
     return decoded.map((json) => Quest.fromJson(json)).toList();
   }
@@ -47,9 +47,9 @@ class QuestRepository {
   Future<PlayerStats> getPlayerStats() async {
     final prefs = await SharedPreferences.getInstance();
     final statsJson = prefs.getString(_statsKey);
-    
+
     if (statsJson == null) return PlayerStats();
-    
+
     return PlayerStats.fromJson(jsonDecode(statsJson));
   }
 

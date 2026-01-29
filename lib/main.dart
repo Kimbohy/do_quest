@@ -6,7 +6,7 @@ import 'theme/pixel_theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   // Set system UI overlay style for immersive experience
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
@@ -15,11 +15,7 @@ void main() {
     ),
   );
 
-  runApp(
-    const ProviderScope(
-      child: DoQuestApp(),
-    ),
-  );
+  runApp(const ProviderScope(child: DoQuestApp()));
 }
 
 class DoQuestApp extends StatelessWidget {

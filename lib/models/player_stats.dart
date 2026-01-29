@@ -14,7 +14,7 @@ class PlayerStats {
   });
 
   int get expToNextLevel => level * 100;
-  
+
   double get expProgress => exp / expToNextLevel;
 
   PlayerStats copyWith({
@@ -36,7 +36,7 @@ class PlayerStats {
   PlayerStats addReward(int expGained, int goldGained) {
     int newExp = exp + expGained;
     int newLevel = level;
-    
+
     // Level up if enough exp
     while (newExp >= newLevel * 100) {
       newExp -= newLevel * 100;

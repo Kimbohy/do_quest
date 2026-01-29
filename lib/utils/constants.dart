@@ -11,21 +11,21 @@ class AppConstants {
   /// Gameplay constants
   static const int maxLevel = 100;
   static const int baseExpPerLevel = 100;
-  
+
   /// Animation durations
   static const Duration celebrationDuration = Duration(seconds: 3);
   static const Duration levelUpDuration = Duration(seconds: 2);
   static const Duration defaultAnimationDuration = Duration(milliseconds: 300);
-  
+
   /// Storage keys
   static const String questsStorageKey = 'quests';
   static const String statsStorageKey = 'player_stats';
-  
+
   /// UI constants
   static const double pixelBorderWidth = 2.0;
   static const double cardPadding = 16.0;
   static const double screenPadding = 16.0;
-  
+
   /// Font sizes
   static const double fontSizeSmall = 7.0;
   static const double fontSizeMedium = 10.0;

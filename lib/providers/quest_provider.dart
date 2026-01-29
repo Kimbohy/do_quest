@@ -37,7 +37,7 @@ class QuestListNotifier extends StateNotifier<AsyncValue<List<Quest>>> {
     );
 
     await repository.addQuest(quest);
-    
+
     // Update total quests in stats
     final statsNotifier = QuestListNotifier.statsNotifier;
     if (statsNotifier != null) {
@@ -47,7 +47,7 @@ class QuestListNotifier extends StateNotifier<AsyncValue<List<Quest>>> {
       );
       statsNotifier.loadStats();
     }
-    
+
     await loadQuests();
   }
 
@@ -56,9 +56,9 @@ class QuestListNotifier extends StateNotifier<AsyncValue<List<Quest>>> {
       isCompleted: true,
       completedAt: DateTime.now(),
     );
-    
+
     await repository.updateQuest(completedQuest);
-    
+
     // Update player stats with rewards
     final statsNotifier = QuestListNotifier.statsNotifier;
     if (statsNotifier != null) {
@@ -70,13 +70,13 @@ class QuestListNotifier extends StateNotifier<AsyncValue<List<Quest>>> {
       await repository.savePlayerStats(newStats);
       statsNotifier.loadStats();
     }
-    
+
     await loadQuests();
   }
 
   Future<void> deleteQuest(String questId) async {
     await repository.deleteQuest(questId);
-    
+
     // Update total quests in stats
     final statsNotifier = QuestListNotifier.statsNotifier;
     if (statsNotifier != null) {
@@ -86,7 +86,7 @@ class QuestListNotifier extends StateNotifier<AsyncValue<List<Quest>>> {
       );
       statsNotifier.loadStats();
     }
-    
+
     await loadQuests();
   }
 
@@ -104,9 +104,9 @@ class QuestListNotifier extends StateNotifier<AsyncValue<List<Quest>>> {
 
 final questListProvider =
     StateNotifierProvider<QuestListNotifier, AsyncValue<List<Quest>>>((ref) {
-  final repository = ref.watch(questRepositoryProvider);
-  return QuestListNotifier(repository);
-});
+      final repository = ref.watch(questRepositoryProvider);
+      return QuestListNotifier(repository);
+    });
 
 // Player stats state
 class PlayerStatsNotifier extends StateNotifier<AsyncValue<PlayerStats>> {
@@ -130,9 +130,9 @@ class PlayerStatsNotifier extends StateNotifier<AsyncValue<PlayerStats>> {
 
 final playerStatsProvider =
     StateNotifierProvider<PlayerStatsNotifier, AsyncValue<PlayerStats>>((ref) {
-  final repository = ref.watch(questRepositoryProvider);
-  return PlayerStatsNotifier(repository);
-});
+      final repository = ref.watch(questRepositoryProvider);
+      return PlayerStatsNotifier(repository);
+    });
 
 // Filtered quest providers
 final activeQuestsProvider = Provider<List<Quest>>((ref) {

@@ -1,30 +1,10 @@
 import 'package:flutter/material.dart';
 
 enum QuestDifficulty {
-  easy(
-    exp: 10,
-    gold: 5,
-    color: Color(0xFF4CAF50),
-    label: 'Easy',
-  ),
-  medium(
-    exp: 25,
-    gold: 15,
-    color: Color(0xFFFFA726),
-    label: 'Medium',
-  ),
-  hard(
-    exp: 50,
-    gold: 30,
-    color: Color(0xFFE53935),
-    label: 'Hard',
-  ),
-  legendary(
-    exp: 100,
-    gold: 75,
-    color: Color(0xFF9C27B0),
-    label: 'Legendary',
-  );
+  easy(exp: 10, gold: 5, color: Color(0xFF4CAF50), label: 'Easy'),
+  medium(exp: 25, gold: 15, color: Color(0xFFFFA726), label: 'Medium'),
+  hard(exp: 50, gold: 30, color: Color(0xFFE53935), label: 'Hard'),
+  legendary(exp: 100, gold: 75, color: Color(0xFF9C27B0), label: 'Legendary');
 
   const QuestDifficulty({
     required this.exp,

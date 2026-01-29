@@ -24,7 +24,9 @@ class _EditQuestScreenState extends ConsumerState<EditQuestScreen> {
   void initState() {
     super.initState();
     _titleController = TextEditingController(text: widget.quest.title);
-    _descriptionController = TextEditingController(text: widget.quest.description);
+    _descriptionController = TextEditingController(
+      text: widget.quest.description,
+    );
     _selectedDifficulty = widget.quest.difficulty;
   }
 

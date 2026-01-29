@@ -18,10 +18,7 @@ class PlayerStatsWidget extends ConsumerWidget {
           decoration: BoxDecoration(
             color: PixelTheme.surface,
             border: Border(
-              bottom: BorderSide(
-                color: PixelTheme.primary,
-                width: 2,
-              ),
+              bottom: BorderSide(color: PixelTheme.primary, width: 2),
             ),
           ),
           child: Column(
@@ -96,10 +93,7 @@ class PlayerStatsWidget extends ConsumerWidget {
                       borderColor: PixelTheme.accent,
                     ),
                     child: Center(
-                      child: Text(
-                        '🗡️',
-                        style: const TextStyle(fontSize: 32),
-                      ),
+                      child: Text('🗡️', style: const TextStyle(fontSize: 32)),
                     ),
                   ),
                 ],
@@ -108,8 +102,7 @@ class PlayerStatsWidget extends ConsumerWidget {
               PixelProgressBar(
                 progress: stats.expProgress,
                 fillColor: PixelTheme.accent,
-                label:
-                    'EXP: ${stats.exp}/${stats.expToNextLevel}',
+                label: 'EXP: ${stats.exp}/${stats.expToNextLevel}',
                 height: 16,
               ),
             ],
@@ -119,19 +112,14 @@ class PlayerStatsWidget extends ConsumerWidget {
       loading: () => Container(
         padding: const EdgeInsets.all(16),
         child: const Center(
-          child: CircularProgressIndicator(
-            color: PixelTheme.accent,
-          ),
+          child: CircularProgressIndicator(color: PixelTheme.accent),
         ),
       ),
       error: (error, stack) => Container(
         padding: const EdgeInsets.all(16),
         child: Text(
           'ERROR LOADING STATS',
-          style: PixelTheme.pixelText(
-            fontSize: 8,
-            color: PixelTheme.danger,
-          ),
+          style: PixelTheme.pixelText(fontSize: 8, color: PixelTheme.danger),
         ),
       ),
     );

@@ -208,7 +208,9 @@ class _AddQuestScreenState extends ConsumerState<AddQuestScreen> {
       return;
     }
 
-    await ref.read(questListProvider.notifier).addQuest(
+    await ref
+        .read(questListProvider.notifier)
+        .addQuest(
           title: _titleController.text.trim(),
           description: _descriptionController.text.trim(),
           difficulty: _selectedDifficulty,

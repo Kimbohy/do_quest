@@ -35,10 +35,7 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
         title: const Text('⚔️ QUEST LOG ⚔️'),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(2),
-          child: Container(
-            height: 2,
-            color: PixelTheme.primary,
-          ),
+          child: Container(height: 2, color: PixelTheme.primary),
         ),
       ),
       body: Stack(
@@ -47,7 +44,7 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
             children: [
               // Player Stats Header
               const PlayerStatsWidget(),
-              
+
               // Quest Filter Tabs
               Container(
                 padding: const EdgeInsets.all(16),
@@ -80,16 +77,20 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
               Expanded(
                 child: questsAsync.when(
                   data: (_) {
-                    final quests = _showCompleted ? completedQuests : activeQuests;
+                    final quests = _showCompleted
+                        ? completedQuests
+                        : activeQuests;
                     final sortedQuests = _sortQuests(quests);
-                    
+
                     if (sortedQuests.isEmpty) {
                       return Center(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(
-                              _showCompleted ? Icons.check_circle : Icons.explore,
+                              _showCompleted
+                                  ? Icons.check_circle
+                                  : Icons.explore,
                               size: 64,
                               color: PixelTheme.textSecondary,
                             ),
@@ -134,7 +135,7 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
                             ),
                           );
                         }
-                        
+
                         final quest = sortedQuests[index - 1];
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 12),
@@ -149,9 +150,7 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
                     );
                   },
                   loading: () => const Center(
-                    child: CircularProgressIndicator(
-                      color: PixelTheme.accent,
-                    ),
+                    child: CircularProgressIndicator(color: PixelTheme.accent),
                   ),
                   error: (error, stack) => Center(
                     child: Text(
@@ -167,14 +166,14 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
               ),
             ],
           ),
-          
+
           // Celebration overlay
           if (_lastCompletedQuest != null)
             CelebrationWidget(
               quest: _lastCompletedQuest!,
               onDismiss: () => setState(() => _lastCompletedQuest = null),
             ),
-          
+
           // Level up overlay
           if (_levelUpTo != null)
             LevelUpDialog(
@@ -193,18 +192,14 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
   }
 
   void _showAddQuestDialog(BuildContext context) {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) => const AddQuestScreen(),
-      ),
-    );
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (context) => const AddQuestScreen()));
   }
 
   void _showQuestDetail(BuildContext context, Quest quest) {
     Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) => QuestDetailScreen(quest: quest),
-      ),
+      MaterialPageRoute(builder: (context) => QuestDetailScreen(quest: quest)),
     );
   }
 
@@ -217,7 +212,7 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
     );
 
     await ref.read(questListProvider.notifier).completeQuest(quest);
-    
+
     setState(() => _lastCompletedQuest = quest);
 
     // Check for level up
@@ -277,7 +272,7 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
 
   List<Quest> _sortQuests(List<Quest> quests) {
     final sorted = List<Quest>.from(quests);
-    
+
     switch (_sortOption) {
       case QuestSortOption.createdNewest:
         sorted.sort((a, b) => b.createdAt.compareTo(a.createdAt));
@@ -288,9 +283,11 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
       case QuestSortOption.difficultyDesc:
         sorted.sort((a, b) => b.difficulty.index.compareTo(a.difficulty.index));
       case QuestSortOption.alphabetical:
-        sorted.sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+        sorted.sort(
+          (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()),
+        );
     }
-    
+
     return sorted;
   }
 
@@ -300,10 +297,7 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
       builder: (context) => AlertDialog(
         backgroundColor: PixelTheme.surface,
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
-        title: Text(
-          'SORT BY',
-          style: PixelTheme.pixelText(fontSize: 12),
-        ),
+        title: Text('SORT BY', style: PixelTheme.pixelText(fontSize: 12)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: QuestSortOption.values.map((option) {
@@ -388,22 +382,14 @@ class _QuestCard extends StatelessWidget {
           const SizedBox(height: 12),
           Row(
             children: [
-              Icon(
-                Icons.star,
-                size: 12,
-                color: PixelTheme.accent,
-              ),
+              Icon(Icons.star, size: 12, color: PixelTheme.accent),
               const SizedBox(width: 4),
               Text(
                 '+${quest.difficulty.exp} EXP',
                 style: PixelTheme.pixelText(fontSize: 8),
               ),
               const SizedBox(width: 12),
-              Icon(
-                Icons.monetization_on,
-                size: 12,
-                color: PixelTheme.gold,
-              ),
+              Icon(Icons.monetization_on, size: 12, color: PixelTheme.gold),
               const SizedBox(width: 4),
               Text(
                 '+${quest.difficulty.gold} GOLD',

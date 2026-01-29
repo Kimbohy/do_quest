@@ -28,7 +28,9 @@ class _CelebrationWidgetState extends State<CelebrationWidget>
   @override
   void initState() {
     super.initState();
-    _confettiController = ConfettiController(duration: const Duration(seconds: 3));
+    _confettiController = ConfettiController(
+      duration: const Duration(seconds: 3),
+    );
     _animationController = AnimationController(
       duration: const Duration(milliseconds: 800),
       vsync: this,
@@ -133,9 +135,7 @@ class _CelebrationWidgetState extends State<CelebrationWidget>
                             Text(
                               widget.quest.title,
                               textAlign: TextAlign.center,
-                              style: PixelTheme.pixelText(
-                                fontSize: 10,
-                              ),
+                              style: PixelTheme.pixelText(fontSize: 10),
                             ),
                             const SizedBox(height: 24),
 

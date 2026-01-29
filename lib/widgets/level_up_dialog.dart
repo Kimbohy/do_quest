@@ -29,19 +29,15 @@ class _LevelUpDialogState extends State<LevelUpDialog>
       vsync: this,
     );
 
-    _scaleAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: Curves.elasticOut,
-      ),
-    );
+    _scaleAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.elasticOut));
 
-    _rotationAnimation = Tween<double>(begin: 0.0, end: 2.0).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: Curves.easeInOut,
-      ),
-    );
+    _rotationAnimation = Tween<double>(
+      begin: 0.0,
+      end: 2.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
 
     _controller.forward();
 
@@ -78,10 +74,7 @@ class _LevelUpDialogState extends State<LevelUpDialog>
                     height: 120,
                     decoration: BoxDecoration(
                       color: PixelTheme.accent,
-                      border: Border.all(
-                        color: PixelTheme.gold,
-                        width: 4,
-                      ),
+                      border: Border.all(color: PixelTheme.gold, width: 4),
                     ),
                     child: const Center(
                       child: Icon(
