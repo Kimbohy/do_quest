@@ -74,6 +74,29 @@ class QuestListNotifier extends StateNotifier<AsyncValue<List<Quest>>> {
     await loadQuests();
   }
 
+  Future<void> uncompleteQuest(Quest quest) async {
+    final uncompletedQuest = quest.copyWith(
+      isCompleted: false,
+      completedAt: null,
+    );
+
+    await repository.updateQuest(uncompletedQuest);
+
+    // Reverse player stats rewards
+    final statsNotifier = QuestListNotifier.statsNotifier;
+    if (statsNotifier != null) {
+      final currentStats = await repository.getPlayerStats();
+      final newStats = currentStats.removeReward(
+        quest.difficulty.exp,
+        quest.difficulty.gold,
+      );
+      await repository.savePlayerStats(newStats);
+      statsNotifier.loadStats();
+    }
+
+    await loadQuests();
+  }
+
   Future<void> deleteQuest(String questId) async {
     await repository.deleteQuest(questId);
 

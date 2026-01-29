@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/quest.dart';
+import '../providers/quest_provider.dart';
 import '../theme/pixel_theme.dart';
+import '../utils/error_handler.dart';
 import '../widgets/pixel_widgets.dart';
 import 'edit_quest_screen.dart';
 
@@ -153,6 +155,15 @@ class QuestDetailScreen extends ConsumerWidget {
                 ],
               ),
             ),
+            if (quest.isCompleted) ...[
+              const SizedBox(height: 24),
+              PixelButton(
+                text: 'UNDO COMPLETE',
+                onPressed: () => _undoComplete(context, ref),
+                icon: Icons.undo,
+                color: PixelTheme.warning,
+              ),
+            ],
           ],
         ),
       ),
@@ -167,6 +178,51 @@ class QuestDetailScreen extends ConsumerWidget {
     Navigator.of(context).push(
       MaterialPageRoute(builder: (context) => EditQuestScreen(quest: quest)),
     );
+  }
+
+  Future<void> _undoComplete(BuildContext context, WidgetRef ref) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: PixelTheme.surface,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+        title: Text(
+          'UNDO COMPLETION?',
+          style: PixelTheme.pixelText(fontSize: 12),
+        ),
+        content: Text(
+          'This will return the quest to active status and reverse the rewards (${quest.difficulty.exp} EXP and ${quest.difficulty.gold} GOLD).',
+          style: PixelTheme.pixelText(fontSize: 8),
+        ),
+        actions: [
+          PixelButton(
+            text: 'CANCEL',
+            onPressed: () => Navigator.of(context).pop(false),
+            color: PixelTheme.surfaceLight,
+            isSmall: true,
+          ),
+          const SizedBox(width: 8),
+          PixelButton(
+            text: 'UNDO',
+            onPressed: () => Navigator.of(context).pop(true),
+            color: PixelTheme.warning,
+            isSmall: true,
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      await ref.read(questListProvider.notifier).uncompleteQuest(quest);
+
+      if (context.mounted) {
+        ErrorHandler.showInfo(
+          context,
+          'Quest returned to active! -${quest.difficulty.exp} EXP, -${quest.difficulty.gold} GOLD',
+        );
+        Navigator.of(context).pop(); // Return to quest list
+      }
+    }
   }
 }
 

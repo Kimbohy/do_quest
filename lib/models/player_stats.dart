@@ -51,6 +51,29 @@ class PlayerStats {
     );
   }
 
+  PlayerStats removeReward(int expLost, int goldLost) {
+    int newExp = exp - expLost;
+    int newLevel = level;
+
+    // De-level if exp goes negative
+    while (newExp < 0 && newLevel > 1) {
+      newLevel--;
+      newExp += newLevel * 100;
+    }
+
+    // Ensure exp doesn't go below 0 at level 1
+    if (newExp < 0) {
+      newExp = 0;
+    }
+
+    return copyWith(
+      level: newLevel,
+      exp: newExp,
+      gold: (gold - goldLost).clamp(0, gold), // Don't go negative
+      questsCompleted: (questsCompleted - 1).clamp(0, questsCompleted),
+    );
+  }
+
   Map<String, dynamic> toJson() {
     return {
       'level': level,

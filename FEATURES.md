@@ -3,6 +3,7 @@
 ## 🎮 Complete Feature List
 
 ### ✅ Core Features
+
 - [x] Quest creation with title, description, and difficulty
 - [x] Quest editing (for active quests only)
 - [x] Quest completion with rewards
@@ -12,6 +13,7 @@
 - [x] Quest details view
 
 ### ✅ Progression System
+
 - [x] Experience points (EXP) system
 - [x] Gold currency system
 - [x] Level progression (1-100)
@@ -20,6 +22,7 @@
 - [x] Statistics tracking
 
 ### ✅ UI/UX Features
+
 - [x] Retro pixel-art design
 - [x] Press Start 2P font
 - [x] Color-coded difficulty badges
@@ -31,6 +34,7 @@
 - [x] Custom pixel-themed components
 
 ### ✅ Technical Features
+
 - [x] Local data persistence
 - [x] State management with Riverpod
 - [x] Clean architecture
@@ -85,12 +89,12 @@ Gold:          #FFD700  (Gold)
 
 ## 🎯 Quest Difficulty System
 
-| Difficulty | EXP | Gold | Color  | Use Case |
-|-----------|-----|------|--------|----------|
-| Easy      | 10  | 5    | Green  | Quick tasks |
-| Medium    | 25  | 15   | Orange | Regular tasks |
-| Hard      | 50  | 30   | Red    | Complex tasks |
-| Legendary | 100 | 75   | Purple | Epic achievements |
+| Difficulty | EXP | Gold | Color  | Use Case          |
+| ---------- | --- | ---- | ------ | ----------------- |
+| Easy       | 10  | 5    | Green  | Quick tasks       |
+| Medium     | 25  | 15   | Orange | Regular tasks     |
+| Hard       | 50  | 30   | Red    | Complex tasks     |
+| Legendary  | 100 | 75   | Purple | Epic achievements |
 
 ## 📊 Player Progression
 
@@ -104,6 +108,7 @@ Gold:          #FFD700  (Gold)
 ## 🎭 Animation Timeline
 
 ### Quest Completion
+
 1. Tap "DONE" button
 2. Confetti explosion (3 seconds)
 3. Celebration overlay with rewards
@@ -112,6 +117,7 @@ Gold:          #FFD700  (Gold)
 6. Return to quest list
 
 ### Level Up Sequence
+
 1. Shield icon rotation (2π radians)
 2. Elastic scale animation
 3. Display new level
@@ -158,27 +164,32 @@ Total: ~2,235 lines of production code
 ## 🌟 Standout Features
 
 ### 1. Celebration System
+
 - Confetti particle effects
 - Reward display animation
 - Sound-ready architecture
 
 ### 2. Level-Up System
+
 - Automatic detection
 - Beautiful dialog
 - Rotation + scale animations
 
 ### 3. Quest Sorting
+
 - 5 different sort options
 - Persistent sorting preference
 - Smooth transitions
 
 ### 4. Pixel-Perfect Design
+
 - Every element themed
 - Sharp edges (zero border radius)
 - Retro color palette
 - Press Start 2P font
 
 ### 5. Data Persistence
+
 - Auto-save on every change
 - JSON serialization
 - Fast SharedPreferences
