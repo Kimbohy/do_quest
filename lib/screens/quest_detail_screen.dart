@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/quest.dart';
 import '../theme/pixel_theme.dart';
 import '../widgets/pixel_widgets.dart';
+import 'edit_quest_screen.dart';
 
-class QuestDetailScreen extends StatelessWidget {
+class QuestDetailScreen extends ConsumerWidget {
   final Quest quest;
 
   const QuestDetailScreen({super.key, required this.quest});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('QUEST DETAILS'),
@@ -17,6 +19,13 @@ class QuestDetailScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).pop(),
         ),
+        actions: [
+          if (!quest.isCompleted)
+            IconButton(
+              icon: const Icon(Icons.edit),
+              onPressed: () => _editQuest(context),
+            ),
+        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -156,6 +165,14 @@ class QuestDetailScreen extends StatelessWidget {
 
   String _formatDate(DateTime date) {
     return '${date.day}/${date.month}/${date.year}';
+  }
+
+  void _editQuest(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => EditQuestScreen(quest: quest),
+      ),
+    );
   }
 }
 

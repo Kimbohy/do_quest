@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/quest.dart';
+import '../models/quest_sort_option.dart';
 import '../providers/quest_provider.dart';
 import '../theme/pixel_theme.dart';
 import '../widgets/pixel_widgets.dart';
@@ -8,6 +9,7 @@ import 'quest_detail_screen.dart';
 import 'add_quest_screen.dart';
 import '../widgets/player_stats_widget.dart';
 import '../widgets/celebration_widget.dart';
+import '../widgets/level_up_dialog.dart';
 
 class QuestListScreen extends ConsumerStatefulWidget {
   const QuestListScreen({super.key});
@@ -19,6 +21,8 @@ class QuestListScreen extends ConsumerStatefulWidget {
 class _QuestListScreenState extends ConsumerState<QuestListScreen> {
   bool _showCompleted = false;
   Quest? _lastCompletedQuest;
+  int? _levelUpTo;
+  QuestSortOption _sortOption = QuestSortOption.createdNewest;
 
   @override
   Widget build(BuildContext context) {
@@ -77,8 +81,9 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
                 child: questsAsync.when(
                   data: (_) {
                     final quests = _showCompleted ? completedQuests : activeQuests;
+                    final sortedQuests = _sortQuests(quests);
                     
-                    if (quests.isEmpty) {
+                    if (sortedQuests.isEmpty) {
                       return Center(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -114,9 +119,23 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
 
                     return ListView.builder(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
-                      itemCount: quests.length,
+                      itemCount: sortedQuests.length + 1, // +1 for sort button
                       itemBuilder: (context, index) {
-                        final quest = quests[index];
+                        if (index == 0) {
+                          // Sort button at top
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: PixelButton(
+                              text: 'SORT: ${_sortOption.label}',
+                              onPressed: _showSortDialog,
+                              icon: Icons.sort,
+                              isSmall: true,
+                              color: PixelTheme.surfaceLight,
+                            ),
+                          );
+                        }
+                        
+                        final quest = sortedQuests[index - 1];
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 12),
                           child: _QuestCard(
@@ -155,6 +174,13 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
               quest: _lastCompletedQuest!,
               onDismiss: () => setState(() => _lastCompletedQuest = null),
             ),
+          
+          // Level up overlay
+          if (_levelUpTo != null)
+            LevelUpDialog(
+              newLevel: _levelUpTo!,
+              onDismiss: () => setState(() => _levelUpTo = null),
+            ),
         ],
       ),
       floatingActionButton: !_showCompleted
@@ -183,8 +209,33 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
   }
 
   Future<void> _completeQuest(Quest quest) async {
+    final statsAsync = ref.read(playerStatsProvider);
+    final oldLevel = statsAsync.when(
+      data: (stats) => stats.level,
+      loading: () => 1,
+      error: (error, stackTrace) => 1,
+    );
+
     await ref.read(questListProvider.notifier).completeQuest(quest);
+    
     setState(() => _lastCompletedQuest = quest);
+
+    // Check for level up
+    await Future.delayed(const Duration(milliseconds: 100));
+    final newStatsAsync = ref.read(playerStatsProvider);
+    final newLevel = newStatsAsync.when(
+      data: (stats) => stats.level,
+      loading: () => oldLevel,
+      error: (error, stackTrace) => oldLevel,
+    );
+
+    if (newLevel > oldLevel) {
+      // Show level up after celebration
+      await Future.delayed(const Duration(seconds: 3));
+      if (mounted) {
+        setState(() => _levelUpTo = newLevel);
+      }
+    }
   }
 
   Future<void> _deleteQuest(Quest quest) async {
@@ -222,6 +273,58 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
     if (confirmed == true) {
       await ref.read(questListProvider.notifier).deleteQuest(quest.id);
     }
+  }
+
+  List<Quest> _sortQuests(List<Quest> quests) {
+    final sorted = List<Quest>.from(quests);
+    
+    switch (_sortOption) {
+      case QuestSortOption.createdNewest:
+        sorted.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      case QuestSortOption.createdOldest:
+        sorted.sort((a, b) => a.createdAt.compareTo(b.createdAt));
+      case QuestSortOption.difficultyAsc:
+        sorted.sort((a, b) => a.difficulty.index.compareTo(b.difficulty.index));
+      case QuestSortOption.difficultyDesc:
+        sorted.sort((a, b) => b.difficulty.index.compareTo(a.difficulty.index));
+      case QuestSortOption.alphabetical:
+        sorted.sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+    }
+    
+    return sorted;
+  }
+
+  void _showSortDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: PixelTheme.surface,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+        title: Text(
+          'SORT BY',
+          style: PixelTheme.pixelText(fontSize: 12),
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: QuestSortOption.values.map((option) {
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: PixelButton(
+                text: option.label,
+                onPressed: () {
+                  setState(() => _sortOption = option);
+                  Navigator.of(context).pop();
+                },
+                color: _sortOption == option
+                    ? PixelTheme.primary
+                    : PixelTheme.surfaceLight,
+                isSmall: true,
+              ),
+            );
+          }).toList(),
+        ),
+      ),
+    );
   }
 }
 
