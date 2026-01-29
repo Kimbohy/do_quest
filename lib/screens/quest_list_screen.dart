@@ -4,6 +4,7 @@ import '../models/quest.dart';
 import '../models/quest_sort_option.dart';
 import '../providers/quest_provider.dart';
 import '../theme/pixel_theme.dart';
+import '../widgets/custom_title_bar.dart';
 import '../widgets/pixel_widgets.dart';
 import 'quest_detail_screen.dart';
 import 'add_quest_screen.dart';
@@ -31,155 +32,183 @@ class _QuestListScreenState extends ConsumerState<QuestListScreen> {
     final completedQuests = ref.watch(completedQuestsProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('⚔️ QUEST LOG ⚔️'),
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(2),
-          child: Container(height: 2, color: PixelTheme.primary),
-        ),
-      ),
-      body: Stack(
+      body: Column(
         children: [
-          Column(
-            children: [
-              // Player Stats Header
-              const PlayerStatsWidget(),
+          // Custom title bar for desktop
+          const CustomTitleBar(),
 
-              // Quest Filter Tabs
-              Container(
-                padding: const EdgeInsets.all(16),
-                child: Row(
+          // App header
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            decoration: BoxDecoration(
+              color: PixelTheme.surface,
+              border: Border(
+                bottom: BorderSide(color: PixelTheme.primary, width: 2),
+              ),
+            ),
+            child: Center(
+              child: Text(
+                '⚔️ QUEST LOG ⚔️',
+                style: PixelTheme.pixelText(
+                  fontSize: 14,
+                  color: PixelTheme.textPrimary,
+                ),
+              ),
+            ),
+          ),
+
+          Expanded(
+            child: Stack(
+              children: [
+                Column(
                   children: [
-                    Expanded(
-                      child: PixelButton(
-                        text: 'ACTIVE',
-                        onPressed: () => setState(() => _showCompleted = false),
-                        color: !_showCompleted
-                            ? PixelTheme.primary
-                            : PixelTheme.surfaceLight,
+                    // Player Stats Header
+                    const PlayerStatsWidget(),
+
+                    // Quest Filter Tabs
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: PixelButton(
+                              text: 'ACTIVE',
+                              onPressed: () =>
+                                  setState(() => _showCompleted = false),
+                              color: !_showCompleted
+                                  ? PixelTheme.primary
+                                  : PixelTheme.surfaceLight,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: PixelButton(
+                              text: 'DONE',
+                              onPressed: () =>
+                                  setState(() => _showCompleted = true),
+                              color: _showCompleted
+                                  ? PixelTheme.success
+                                  : PixelTheme.surfaceLight,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(width: 8),
+
+                    // Quest List
                     Expanded(
-                      child: PixelButton(
-                        text: 'DONE',
-                        onPressed: () => setState(() => _showCompleted = true),
-                        color: _showCompleted
-                            ? PixelTheme.success
-                            : PixelTheme.surfaceLight,
+                      child: questsAsync.when(
+                        data: (_) {
+                          final quests = _showCompleted
+                              ? completedQuests
+                              : activeQuests;
+                          final sortedQuests = _sortQuests(quests);
+
+                          if (sortedQuests.isEmpty) {
+                            return Center(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    _showCompleted
+                                        ? Icons.check_circle
+                                        : Icons.explore,
+                                    size: 64,
+                                    color: PixelTheme.textSecondary,
+                                  ),
+                                  const SizedBox(height: 16),
+                                  Text(
+                                    _showCompleted
+                                        ? 'NO QUESTS\nCOMPLETED YET'
+                                        : 'NO ACTIVE\nQUESTS',
+                                    textAlign: TextAlign.center,
+                                    style: PixelTheme.pixelText(
+                                      fontSize: 10,
+                                      color: PixelTheme.textSecondary,
+                                    ),
+                                  ),
+                                  if (!_showCompleted) ...[
+                                    const SizedBox(height: 24),
+                                    PixelButton(
+                                      text: 'START NEW QUEST',
+                                      onPressed: () =>
+                                          _showAddQuestDialog(context),
+                                      icon: Icons.add,
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            );
+                          }
+
+                          return ListView.builder(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            itemCount:
+                                sortedQuests.length + 1, // +1 for sort button
+                            itemBuilder: (context, index) {
+                              if (index == 0) {
+                                // Sort button at top
+                                return Padding(
+                                  padding: const EdgeInsets.only(bottom: 12),
+                                  child: PixelButton(
+                                    text: 'SORT: ${_sortOption.label}',
+                                    onPressed: _showSortDialog,
+                                    icon: Icons.sort,
+                                    isSmall: true,
+                                    color: PixelTheme.surfaceLight,
+                                  ),
+                                );
+                              }
+
+                              final quest = sortedQuests[index - 1];
+                              return Padding(
+                                padding: const EdgeInsets.only(bottom: 12),
+                                child: _QuestCard(
+                                  quest: quest,
+                                  onTap: () => _showQuestDetail(context, quest),
+                                  onComplete: () => _completeQuest(quest),
+                                  onDelete: () => _deleteQuest(quest),
+                                ),
+                              );
+                            },
+                          );
+                        },
+                        loading: () => const Center(
+                          child: CircularProgressIndicator(
+                            color: PixelTheme.accent,
+                          ),
+                        ),
+                        error: (error, stack) => Center(
+                          child: Text(
+                            'ERROR:\n$error',
+                            textAlign: TextAlign.center,
+                            style: PixelTheme.pixelText(
+                              fontSize: 8,
+                              color: PixelTheme.danger,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ],
                 ),
-              ),
 
-              // Quest List
-              Expanded(
-                child: questsAsync.when(
-                  data: (_) {
-                    final quests = _showCompleted
-                        ? completedQuests
-                        : activeQuests;
-                    final sortedQuests = _sortQuests(quests);
-
-                    if (sortedQuests.isEmpty) {
-                      return Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              _showCompleted
-                                  ? Icons.check_circle
-                                  : Icons.explore,
-                              size: 64,
-                              color: PixelTheme.textSecondary,
-                            ),
-                            const SizedBox(height: 16),
-                            Text(
-                              _showCompleted
-                                  ? 'NO QUESTS\nCOMPLETED YET'
-                                  : 'NO ACTIVE\nQUESTS',
-                              textAlign: TextAlign.center,
-                              style: PixelTheme.pixelText(
-                                fontSize: 10,
-                                color: PixelTheme.textSecondary,
-                              ),
-                            ),
-                            if (!_showCompleted) ...[
-                              const SizedBox(height: 24),
-                              PixelButton(
-                                text: 'START NEW QUEST',
-                                onPressed: () => _showAddQuestDialog(context),
-                                icon: Icons.add,
-                              ),
-                            ],
-                          ],
-                        ),
-                      );
-                    }
-
-                    return ListView.builder(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      itemCount: sortedQuests.length + 1, // +1 for sort button
-                      itemBuilder: (context, index) {
-                        if (index == 0) {
-                          // Sort button at top
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: PixelButton(
-                              text: 'SORT: ${_sortOption.label}',
-                              onPressed: _showSortDialog,
-                              icon: Icons.sort,
-                              isSmall: true,
-                              color: PixelTheme.surfaceLight,
-                            ),
-                          );
-                        }
-
-                        final quest = sortedQuests[index - 1];
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: _QuestCard(
-                            quest: quest,
-                            onTap: () => _showQuestDetail(context, quest),
-                            onComplete: () => _completeQuest(quest),
-                            onDelete: () => _deleteQuest(quest),
-                          ),
-                        );
-                      },
-                    );
-                  },
-                  loading: () => const Center(
-                    child: CircularProgressIndicator(color: PixelTheme.accent),
+                // Celebration overlay
+                if (_lastCompletedQuest != null)
+                  CelebrationWidget(
+                    quest: _lastCompletedQuest!,
+                    onDismiss: () => setState(() => _lastCompletedQuest = null),
                   ),
-                  error: (error, stack) => Center(
-                    child: Text(
-                      'ERROR:\n$error',
-                      textAlign: TextAlign.center,
-                      style: PixelTheme.pixelText(
-                        fontSize: 8,
-                        color: PixelTheme.danger,
-                      ),
-                    ),
+
+                // Level up overlay
+                if (_levelUpTo != null)
+                  LevelUpDialog(
+                    newLevel: _levelUpTo!,
+                    onDismiss: () => setState(() => _levelUpTo = null),
                   ),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
-
-          // Celebration overlay
-          if (_lastCompletedQuest != null)
-            CelebrationWidget(
-              quest: _lastCompletedQuest!,
-              onDismiss: () => setState(() => _lastCompletedQuest = null),
-            ),
-
-          // Level up overlay
-          if (_levelUpTo != null)
-            LevelUpDialog(
-              newLevel: _levelUpTo!,
-              onDismiss: () => setState(() => _levelUpTo = null),
-            ),
         ],
       ),
       floatingActionButton: !_showCompleted
