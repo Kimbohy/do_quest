@@ -76,7 +76,7 @@ lib/
 - Flutter SDK (3.10.7 or higher)
 - Dart SDK
 
-### Installation
+### Development Setup
 
 1. Clone the repository:
 
@@ -91,11 +91,101 @@ cd do_quest
 flutter pub get
 ```
 
-3. Run the app:
+3. Run the app in development mode:
 
 ```bash
-flutter run
+# For Linux
+flutter run -d linux
+
+# For Windows
+flutter run -d windows
+
+# For macOS
+flutter run -d macos
 ```
+
+### 📦 Building for Production (Linux)
+
+#### Build the Release Binary
+
+```bash
+# Build for Linux (creates optimized release build)
+flutter build linux --release
+```
+
+The built application will be in: `build/linux/x64/release/bundle/`
+
+#### 🖥️ Installing on Debian/Ubuntu
+
+After building, install the app on your Debian system:
+
+```bash
+# 1. Copy the bundle to your applications directory
+sudo mkdir -p /opt/doquest
+sudo cp -r build/linux/x64/release/bundle/* /opt/doquest/
+
+# 2. Create a desktop entry for the application menu
+sudo nano /usr/share/applications/doquest.desktop
+```
+
+Add this content to the desktop file:
+
+```ini
+[Desktop Entry]
+Name=DoQuest
+Comment=Pixel RPG Todo App - Gamify your tasks
+Exec=/opt/doquest/do_quest
+Icon=/opt/doquest/data/flutter_assets/assets/icon.png
+Terminal=false
+Type=Application
+Categories=Utility;Office;GTK;
+StartupWMClass=do_quest
+```
+
+Save and exit (Ctrl+X, Y, Enter), then update the desktop database:
+
+```bash
+sudo update-desktop-database
+```
+
+#### 🔄 Upgrading to a New Version
+
+When a new version is released:
+
+```bash
+# 1. Pull the latest changes
+git pull origin main
+
+# 2. Get updated dependencies
+flutter pub get
+
+# 3. Rebuild the release
+flutter build linux --release
+
+# 4. Replace the old installation
+sudo rm -rf /opt/doquest/*
+sudo cp -r build/linux/x64/release/bundle/* /opt/doquest/
+
+# 5. The desktop entry will still work - just restart the app
+```
+
+Or use this one-liner after pulling changes:
+
+```bash
+flutter pub get && flutter build linux --release && sudo rm -rf /opt/doquest/* && sudo cp -r build/linux/x64/release/bundle/* /opt/doquest/
+```
+
+#### 🗑️ Uninstalling
+
+To remove DoQuest from your system:
+
+```bash
+sudo rm -rf /opt/doquest
+sudo rm /usr/share/applications/doquest.desktop
+sudo update-desktop-database
+```
+
+Your quest data is stored separately in `~/.local/share/do_quest/` and won't be deleted during uninstallation.
 
 ## 🎨 Design Philosophy
 

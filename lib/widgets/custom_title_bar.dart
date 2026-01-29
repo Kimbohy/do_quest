@@ -3,8 +3,30 @@ import 'package:flutter/material.dart';
 import 'package:window_manager/window_manager.dart';
 import '../theme/pixel_theme.dart';
 
-class CustomTitleBar extends StatelessWidget {
+class CustomTitleBar extends StatefulWidget {
   const CustomTitleBar({super.key});
+
+  @override
+  State<CustomTitleBar> createState() => _CustomTitleBarState();
+}
+
+class _CustomTitleBarState extends State<CustomTitleBar> {
+  bool _isMaximized = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkMaximized();
+  }
+
+  Future<void> _checkMaximized() async {
+    if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
+      final maximized = await windowManager.isMaximized();
+      if (mounted) {
+        setState(() => _isMaximized = maximized);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,14 +45,15 @@ class CustomTitleBar extends StatelessWidget {
           onTap: () => windowManager.minimize(),
         ),
         _WindowButton(
-          icon: Icons.crop_square,
-          tooltip: 'Maximize',
+          icon: _isMaximized ? Icons.filter_none : Icons.crop_square,
+          tooltip: _isMaximized ? 'Restore' : 'Maximize',
           onTap: () async {
             if (await windowManager.isMaximized()) {
-              windowManager.unmaximize();
+              await windowManager.unmaximize();
             } else {
-              windowManager.maximize();
+              await windowManager.maximize();
             }
+            _checkMaximized();
           },
         ),
         _WindowButton(
