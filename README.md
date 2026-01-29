@@ -124,7 +124,10 @@ After building, install the app on your Debian system:
 sudo mkdir -p /opt/doquest
 sudo cp -r build/linux/x64/release/bundle/* /opt/doquest/
 
-# 2. Create a desktop entry for the application menu
+# 2. Copy the application icon
+sudo cp assets/icon.png /opt/doquest/icon.png
+
+# 3. Create a desktop entry for the application menu
 sudo nano /usr/share/applications/doquest.desktop
 ```
 
@@ -135,7 +138,7 @@ Add this content to the desktop file:
 Name=DoQuest
 Comment=Pixel RPG Todo App - Gamify your tasks
 Exec=/opt/doquest/do_quest
-Icon=/opt/doquest/data/flutter_assets/assets/icon.png
+Icon=/opt/doquest/icon.png
 Terminal=false
 Type=Application
 Categories=Utility;Office;GTK;
@@ -165,13 +168,14 @@ flutter build linux --release
 # 4. Replace the old installation
 sudo rm -rf /opt/doquest/*
 sudo cp -r build/linux/x64/release/bundle/* /opt/doquest/
+sudo cp assets/icon.png /opt/doquest/icon.png
 
 # 5. The desktop entry will still work - just restart the app
 ```
 
 Or use this one-liner after pulling changes:
 
-```bash
+```bash && sudo cp assets/icon.png /opt/doquest/icon.png
 flutter pub get && flutter build linux --release && sudo rm -rf /opt/doquest/* && sudo cp -r build/linux/x64/release/bundle/* /opt/doquest/
 ```
 
