@@ -56,11 +56,11 @@ class PixelTheme {
           foregroundColor: textPrimary,
           elevation: 8,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
           textStyle: GoogleFonts.pressStart2p(fontSize: 10),
         ),
       ),
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: accent,
         foregroundColor: background,
         elevation: 8,
